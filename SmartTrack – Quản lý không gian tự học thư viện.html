@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SmartTrack – Quản lý không gian tự học thư viện</title>
+<meta name="claude:search" content="Trang web giao diện cho hệ thống SmartTrack, đặt chỗ ngồi tự học trong thư viện đại học. Người dùng xem bản đồ ghế ba màu xanh, vàng, đỏ, đặt chỗ, check-in bằng thẻ sinh viên, gia hạn hoặc hủy chỗ, và có trang quản trị. Giao diện đỏ trắng theo phong cách website trường đại học, chạy mô phỏng không cần máy chủ.">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--red:#b5172f;--red2:#8f1224;--bg:#fbf8f8;--card:#fff;--tx:#1f2328;--mut:#5d6670;--bd:#dde1e6;--g:#23975a;--y:#e0a800;--r:#c62828;--gs:#e5f5ec;--ys:#fff5d1;--rs:#fbe3e3;--hd:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--red:#d4465a;--red2:#5c0d19;--bg:#15171a;--card:#1e2126;--tx:#e8eaed;--mut:#9aa3ad;--bd:#343a41;--gs:#173626;--ys:#3a3110;--rs:#3d1b1b;--hd:#1e2126}}
+:root[data-theme="dark"]{color-scheme:dark;--red:#d4465a;--red2:#5c0d19;--bg:#15171a;--card:#1e2126;--tx:#e8eaed;--mut:#9aa3ad;--bd:#343a41;--gs:#173626;--ys:#3a3110;--rs:#3d1b1b;--hd:#1e2126}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.55 Roboto,"Segoe UI",Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+.top{background:var(--red);color:#fff}
+.top .wrap{display:flex;align-items:center;gap:20px;min-height:88px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
+.brand{display:flex;align-items:center;gap:14px}
+.logo{width:46px;height:60px;background:#fff;color:var(--red);display:grid;place-items:center;font-weight:700;font-size:18px;border-bottom:4px solid #e8b100}
+.brand h1{margin:0;font-size:26px;text-transform:uppercase;line-height:1.1}
+.brand p{margin:3px 0 0;font-size:13px;opacity:.95}
+.tl{margin-left:auto;display:flex;align-items:center;gap:22px;font-weight:700;flex-wrap:wrap}
+.role{display:inline-flex;border:1px solid rgba(255,255,255,.7);border-radius:4px;overflow:hidden}
+.role button{background:none;border:0;color:#fff;padding:5px 14px;font-weight:500}
+.role button.on{background:#fff;color:var(--red);font-weight:700}
+nav{background:var(--card);border-bottom:1px solid var(--bd);box-shadow:0 2px 4px rgba(0,0,0,.08)}
+nav .wrap{display:flex;align-items:center;overflow-x:auto}
+nav a{color:var(--tx);font-weight:700;text-transform:uppercase;padding:16px 20px;white-space:nowrap;font-size:15px;border-bottom:3px solid transparent}
+nav a:hover{color:var(--red);border-color:var(--red)}
+.me{margin-left:auto;text-align:right;font-size:13px;color:var(--mut);padding-left:16px;white-space:nowrap}
+.me b{display:block;color:var(--tx);font-size:15px}
+.hero{background:var(--card);padding:38px 0 10px}
+.hero h2{margin:0;font-size:34px;text-transform:uppercase;color:var(--red);line-height:1.2;max-width:760px}
+.hero h2::after{content:"";display:block;width:84px;height:5px;background:var(--red);margin-top:12px}
+.hero p{margin:14px 0 20px;max-width:640px;color:var(--mut)}
+.stats{display:flex;gap:14px;flex-wrap:wrap}
+.stat{border:1px solid var(--bd);border-top:3px solid var(--red);background:var(--card);padding:8px 22px;min-width:150px}
+.stat b{font-size:30px;display:block;line-height:1.15;color:var(--red)}
+.stat span{font-size:13px;color:var(--mut)}
+main{padding:24px 0 8px}
+.grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:20px}
+@media(max-width:860px){.grid{grid-template-columns:1fr}.hero h2{font-size:24px}.me{margin-left:0;text-align:left}}
+.card{background:var(--card);border:1px solid var(--bd);margin-bottom:24px}
+.card>h3{margin:0;padding:18px 18px 0;font-size:19px;text-transform:uppercase;color:var(--red)}
+.card>h3::after{content:"";display:block;width:60px;height:4px;background:var(--red);margin-top:8px}.cb{padding:16px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin-bottom:12px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.room{display:grid;grid-template-columns:1fr 1fr;gap:14px;background:repeating-linear-gradient(45deg,transparent 0 10px,rgba(127,127,127,.06) 10px 20px);padding:14px;border:1px dashed var(--bd)}
+.seat{border:2px solid;border-radius:6px;padding:14px;text-align:left;min-height:128px;display:flex;flex-direction:column;gap:4px;background:var(--card)}
+.seat b{font-size:19px}
+.seat small{color:var(--mut)}
+.seat.free{background:var(--gs);border-color:var(--g)}
+.seat.hold{background:var(--ys);border-color:var(--y)}
+.seat.booked{background:var(--rs);border-color:var(--r)}
+.seat.free:hover{box-shadow:0 0 0 3px var(--g)}
+.seat:disabled{cursor:default}
+.door{text-align:center;font-size:13px;color:var(--mut);margin-top:10px}
+.btn{background:var(--red);color:#fff;border:0;border-radius:4px;padding:9px 16px;font-weight:500}
+.btn:hover{background:var(--red2)}
+.btn.o{background:none;color:var(--red);border:1px solid var(--red)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0}
+.kv dt{color:var(--mut)}.kv dd{margin:0;font-weight:500}
+.bar{height:8px;background:var(--bd);border-radius:4px;overflow:hidden;margin:10px 0}
+.bar i{display:block;height:100%;background:var(--red)}
+.note{background:var(--ys);border-left:4px solid var(--y);padding:8px 12px;margin-top:10px;font-size:14px}
+.note.bad{background:var(--rs);border-color:var(--r)}
+.muted{color:var(--mut)}
+.chip{display:inline-block;padding:1px 9px;border-radius:10px;font-size:12px;font-weight:500;background:var(--bd)}
+.cam{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--bd)}
+.cam:last-of-type{border:0}
+.cam button{border:1px solid var(--bd);background:none;border-radius:4px;padding:4px 10px;min-width:130px}
+select{background:var(--card);border:1px solid var(--bd);border-radius:4px;padding:7px 8px;width:100%}
+label{display:block;margin:10px 0 4px;font-weight:500}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--bd);vertical-align:top}
+th{background:var(--bg);color:var(--red)}
+.scroll{overflow-x:auto}
+.tabs{display:flex;gap:4px;margin-bottom:12px;flex-wrap:wrap}
+.tabs button{background:none;border:1px solid var(--bd);padding:6px 14px;border-radius:4px}
+.tabs button.on{background:var(--red);color:#fff;border-color:var(--red)}
+.rules{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin-bottom:24px}
+.rules article{background:var(--card);border:1px solid var(--bd);border-left:4px solid var(--red);padding:14px 16px}
+.rules h4{margin:0 0 6px;font-size:16px}
+.rules ul{margin:0;padding-left:18px;color:var(--mut);font-size:14px}
+h2.sec{color:var(--red);text-transform:uppercase;font-size:24px;margin:10px 0 18px}
+h2.sec::after{content:"";display:block;width:84px;height:5px;background:var(--red);margin-top:8px}footer{background:var(--red);color:#fff;padding:26px 0 20px;margin-top:20px;font-size:14px}
+footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+footer h5{margin:0 0 6px;font-size:16px}
+footer p{margin:2px 0;opacity:.9}
+#md{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;place-items:center;padding:16px;z-index:20}
+#md.on{display:grid}
+.dlg{background:var(--card);border-top:4px solid var(--y);width:100%;max-width:400px;padding:20px;max-height:90vh;overflow:auto}
+.dlg h3{margin:0 0 4px;color:var(--red)}
+#ts{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:8px;z-index:30;max-width:340px}
+.t{background:var(--tx);color:var(--bg);padding:10px 14px;border-left:5px solid var(--y);box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.t.ok{border-color:var(--g)}.t.err{border-color:var(--r)}
+@media(prefers-reduced-motion:no-preference){.seat{transition:box-shadow .15s}}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap">
+<div class="brand"><div class="logo" aria-hidden="true">ST</div><div><h1>SmartTrack</h1><p>Hệ thống quản lý không gian tự học thư viện</p></div></div>
+<div class="tl"><a href="#quydinh">Quy định</a><a href="#lienhe">Liên hệ</a><span class="role" role="group" aria-label="Chọn vai trò xem thử"><button id="rs" class="on" onclick="setRole('sv')">Sinh viên</button><button id="ra" onclick="setRole('ad')">Quản trị viên</button></span></div>
+</div></div>
+<nav><div class="wrap"><a href="#datcho">Đặt chỗ</a><a href="#phien">Phiên của tôi</a><a href="#kiosk">Trạm check-in</a><a href="#camera">Giám sát</a><a href="#quydinh">Quy định</a><a href="#quantri" id="nqt" hidden>Quản trị</a><div class="me" id="me"></div></div></nav>
+<section class="hero"><div class="wrap">
+<h2>Đặt chỗ tự học tại thư viện</h2>
+<p>Trạng thái ghế cập nhật theo thời gian thực. Chỗ bị bỏ trống sai quy định sẽ tự động được trả lại cho bạn học khác.</p>
+<div class="stats" id="stats"></div>
+</div></section>
+<main><div class="wrap">
+<div class="grid">
+<div>
+<section class="card" id="datcho"><h3>Sơ đồ chỗ ngồi</h3><div class="cb">
+<div class="legend"><span><i style="background:var(--g)"></i>Trống</span><span><i style="background:var(--y)"></i>Đang có người thao tác</span><span><i style="background:var(--r)"></i>Đã có người ngồi hoặc đặt trước</span></div>
+<div class="room" id="room"></div>
+<div class="door">Lối vào · Trạm check-in</div>
+<div id="lockmsg"></div>
+</div></section>
+<section class="card" id="quantri" hidden><h3>Quản trị thư viện</h3><div class="cb">
+<div class="tabs" id="tabs"><button data-t="a" class="on" onclick="tab('a')">Chỗ ngồi</button><button data-t="u" onclick="tab('u')">Hạn mức vi phạm</button><button data-t="l" onclick="tab('l')">Nhật ký hệ thống</button></div>
+<div class="scroll" id="adm"></div>
+</div></section>
+</div>
+<aside>
+<section class="card" id="phien"><h3>Phiên của tôi</h3><div class="cb" id="sess"></div></section>
+<section class="card" id="kiosk"><h3>Trạm check-in (mô phỏng)</h3><div class="cb">
+<p class="muted" style="margin-top:0">Chạm thẻ sinh viên vào đầu đọc RFID trong vòng 10 phút kể từ giờ bắt đầu.</p>
+<button class="btn" onclick="checkin()">Quét thẻ sinh viên</button>
+<div id="kres"></div>
+</div></section>
+<section class="card" id="camera"><h3>Camera AI (mô phỏng)</h3><div class="cb">
+<p class="muted" style="margin-top:0">Chọn tình huống tại từng ghế để thử cơ chế tự hủy chỗ.</p>
+<div id="cams"></div>
+<label for="sp">Tốc độ thời gian giả lập</label>
+<select id="sp" onchange="speed=+this.value;toast('Tốc độ giả lập: x'+speed)"><option value="1">Thời gian thực (x1)</option><option value="30">Nhanh x30</option><option value="120">Nhanh x120</option><option value="600">Nhanh x600</option></select>
+</div></section>
+</aside>
+</div>
+<h2 class="sec" id="quydinh">Quy định sử dụng</h2>
+<div class="rules">
+<article><h4>Đặt chỗ</h4><ul><li>Tối đa 2 tiếng mỗi lần</li><li>Đặt trước tối đa 10 phút</li><li>Thao tác đặt chỗ tối đa 30 giây</li></ul></article>
+<article><h4>Check-in</h4><ul><li>Quét thẻ sinh viên tại trạm</li><li>Quá 10 phút từ giờ bắt đầu mà chưa check-in, chỗ bị hủy</li></ul></article>
+<article><h4>Trong khi học</h4><ul><li>Sau check-in, quá 5 phút chưa vào chỗ sẽ bị hủy</li><li>Rời chỗ quá 10 phút sẽ bị hủy</li><li>Gia hạn khi đã qua một nửa thời gian</li></ul></article>
+<article><h4>Xử phạt</h4><ul><li>Hạn mức vi phạm 5 tiếng mỗi tháng</li><li>Không check-in: trừ toàn bộ thời gian đặt</li><li>Bỏ đi sớm: trừ thời gian còn lại</li><li>Chủ động hủy không bị phạt</li><li>Quá 5 lần đặt không thành công: khóa đặt chỗ 1 tiếng</li></ul></article>
+</div>
+</div></main>
+<footer id="lienhe"><div class="wrap">
+<div><h5>SmartTrack</h5><p>Đồ án môn Nhập môn Điện tử Viễn thông (ET2000)</p><p>Bản giao diện mô phỏng, chưa kết nối máy chủ và cơ sở dữ liệu.</p></div>
+<div><h5>Địa điểm</h5><p>Thư viện Tạ Quang Bửu, Số 1 Đại Cồ Việt, Hà Nội</p></div>
+<div><h5>Công nghệ dự kiến</h5><p>ESP32 + RFID MFRC522, Camera AI, FastAPI, SQLite, WebSocket</p></div>
+</div></footer>
+<div id="md" role="dialog" aria-modal="true"><div class="dlg" id="dlg"></div></div>
+<div id="ts" aria-live="polite"></div>
+<script>
+const MIN=60000,Q=300,$=s=>document.querySelector(s);
+let speed=1,vt=Date.now(),role='sv',tb='a',holdI=-1;
+const ME={id:'20212345',name:'Nguyễn Văn An',used:0,fails:0,lock:0};
+const OT=[{id:'20201111',name:'Trần Thị Bình',used:60},{id:'20221234',name:'Lê Minh Cường',used:180},{id:'20199876',name:'Phạm Quốc Dũng',used:295}];
+const U=[ME,...OT],logs=[];
+const seats=[1,2,3,4].map(i=>({id:'SEAT_0'+i,st:'free',pres:'empty'}));
+const P={empty:'Trống',person:'Có người ngồi',object:'Chỉ có đồ vật'};
+const hm=t=>new Date(t).toTimeString().slice(0,5),hms=t=>new Date(t).toTimeString().slice(0,8);
+const mmss=ms=>{ms=Math.max(0,Math.ceil(ms/1000));return String(Math.floor(ms/60)).padStart(2,'0')+':'+String(ms%60).padStart(2,'0')};
+const uOf=id=>U.find(u=>u.id===id);
+const mine=()=>seats.find(s=>s.st==='booked'&&s.by===ME.id);
+const lockMs=()=>ME.lock-vt;
+function log(m){logs.unshift({t:vt,m})}
+function toast(m,c){const e=document.createElement('div');e.className='t '+(c||'');e.textContent=m;$('#ts').append(e);setTimeout(()=>e.remove(),4500)}
+function reset(s){Object.assign(s,{st:'free',pres:'empty',by:null,start:0,end:0,checked:false,seated:false,absent:null})}
+function pen(id,min,why,s){const u=uOf(id);min=Math.round(min);u.used+=min;log(`${s.id}: tự động hủy (${why}), ${u.name} bị trừ ${min} phút`);if(id===ME.id)toast(`${s.id} đã bị hủy: ${why}. Bị trừ ${min} phút hạn mức.`,'err');if(u.used>=Q)log(`${u.name} hết hạn mức vi phạm tháng này`)}
+function book(s,by,start,dur,chk){Object.assign(s,{st:'booked',by,start,end:start+dur*MIN,checked:chk,seated:chk,absent:null})}
+reset(seats[0]);reset(seats[1]);reset(seats[2]);reset(seats[3]);
+book(seats[2],OT[0].id,vt-30*MIN,90,true);seats[2].pres='person';
+log('Khởi động hệ thống SmartTrack (bản mô phỏng)');
+function tick(){
+ vt+=1000*speed;
+ seats.forEach((s,i)=>{
+  if(s.st==='hold'&&Date.now()>s.holdEnd){cancelHold(i,true)}
+  if(s.st!=='booked')return;
+  if(!s.checked&&vt>s.start+10*MIN){pen(s.by,(s.end-s.start)/MIN,'không check-in đúng giờ',s);reset(s);return}
+  if(s.checked){
+   if(s.pres==='person'){s.seated=true;s.absent=null}else if(s.absent==null)s.absent=vt;
+   if(s.absent!=null&&vt-s.absent>(s.seated?10:5)*MIN){pen(s.by,Math.max(0,(s.end-vt)/MIN),s.seated?'rời chỗ quá 10 phút':'không vào chỗ sau check-in quá 5 phút',s);reset(s);return}
+  }
+  if(vt>=s.end){log(`${s.id}: hết giờ, chỗ được giải phóng`);if(s.by===ME.id)toast('Phiên học đã kết thúc. Chỗ ngồi được trả lại.','ok');reset(s)}
+ });
+ render();
+}
+function pick(i){
+ const s=seats[i];
+ if(lockMs()>0)return toast('Bạn bị khóa đặt chỗ thêm '+mmss(lockMs()),'err');
+ if(ME.used>=Q)return toast('Bạn đã hết hạn mức vi phạm tháng này','err');
+ if(mine())return toast('Bạn đang có một chỗ đã đặt. Hãy hủy trước khi đặt chỗ khác.','err');
+ if(s.st!=='free')return;
+ s.st='hold';s.by=ME.id;s.holdEnd=Date.now()+30000;holdI=i;
+ $('#dlg').innerHTML=`<h3>Đặt ${s.id}</h3><p class="muted" style="margin:0">Giữ chỗ còn <b id="hc">00:30</b>, quá thời gian chỗ sẽ được mở lại.</p>
+ <label for="du">Thời lượng</label><select id="du"><option value="30">30 phút</option><option value="60" selected>60 phút</option><option value="90">90 phút</option><option value="120">120 phút (tối đa)</option></select>
+ <label for="of">Bắt đầu</label><select id="of"><option value="0">Ngay bây giờ</option><option value="5">Sau 5 phút</option><option value="10">Sau 10 phút (tối đa)</option></select>
+ <div class="row"><button class="btn" onclick="confirmBook(${i})">Xác nhận đặt chỗ</button><button class="btn o" onclick="cancelHold(${i},false)">Hủy thao tác</button></div>`;
+ $('#md').classList.add('on');render();
+}
+function confirmBook(i){
+ const s=seats[i],d=+$('#du').value,o=+$('#of').value;
+ book(s,ME.id,vt+o*MIN,d,false);s.pres='empty';ME.fails=0;holdI=-1;
+ $('#md').classList.remove('on');
+ log(`${s.id}: ${ME.name} đặt chỗ ${hm(s.start)}–${hm(s.end)}`);
+ toast(`Đặt ${s.id} thành công. Hãy check-in trước ${hm(s.start+10*MIN)}.`,'ok');render();
+}
+function cancelHold(i,timeout){
+ const s=seats[i];reset(s);holdI=-1;$('#md').classList.remove('on');
+ ME.fails++;
+ if(timeout)toast('Hết 30 giây thao tác, chỗ được mở lại.','err');
+ if(ME.fails>=5){ME.lock=vt+60*MIN;ME.fails=0;log(`${ME.name} bị khóa đặt chỗ 1 tiếng (quá 5 lần không thành công)`);toast('Quá 5 lần đặt không thành công. Bạn bị khóa đặt chỗ 1 tiếng.','err')}
+ render();
+}
+function checkin(){
+ const s=mine();
+ if(!s)return $('#kres').innerHTML='<div class="note bad">Không tìm thấy lượt đặt chỗ của thẻ này.</div>',toast('Bạn chưa đặt chỗ','err');
+ if(s.checked)return toast('Bạn đã check-in rồi','err');
+ s.checked=true;log(`${s.id}: ${ME.name} check-in bằng thẻ ${ME.id}`);
+ $('#kres').innerHTML=`<div class="note" style="background:var(--gs);border-color:var(--g)"><b>Xác thực thành công</b><dl class="kv" style="margin-top:6px"><dt>Sinh viên</dt><dd>${ME.name}</dd><dt>Mã thẻ</dt><dd>${ME.id}</dd><dt>Chỗ ngồi</dt><dd>${s.id}</dd><dt>Khung giờ</dt><dd>${hm(s.start)} – ${hm(s.end)}</dd></dl></div>`;
+ toast('Check-in thành công. Hãy vào chỗ trong 5 phút.','ok');render();
+}
+function extend(){const s=mine();if(!s||vt-s.start<(s.end-s.start)/2)return;s.end+=30*MIN;log(`${s.id}: gia hạn thêm 30 phút`);toast('Đã gia hạn thêm 30 phút','ok');render()}
+function cancelMine(){const s=mine();if(!s)return;log(`${s.id}: ${ME.name} chủ động hủy chỗ (không bị phạt)`);reset(s);toast('Đã hủy chỗ. Bạn không bị trừ hạn mức.','ok');render()}
+function cyc(i){const s=seats[i];if(s.st==='free'||s.st==='hold')return toast('Ghế này đang trống, chưa có phiên để giám sát');s.pres=s.pres==='person'?'object':s.pres==='object'?'empty':'person';render()}
+function setRole(r){role=r;$('#rs').classList.toggle('on',r==='sv');$('#ra').classList.toggle('on',r==='ad');$('#quantri').hidden=$('#nqt').hidden=r!=='ad';render()}
+function tab(t){tb=t;document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));render()}
+function rel(i){const s=seats[i];if(s.st==='booked'){log(`${s.id}: quản trị viên giải phóng chỗ`);reset(s);toast('Đã giải phóng '+s.id,'ok')}render()}
+function unlock(id){const u=uOf(id);u.used=0;if(u===ME){ME.lock=0;ME.fails=0}log(`Quản trị viên đặt lại hạn mức của ${u.name}`);render()}
+function status(s){
+ if(s.st==='free')return['free','Trống','Bấm để đặt chỗ'];
+ if(s.st==='hold')return['hold','Đang có người thao tác',''];
+ const own=s.by===ME.id&&role==='sv';
+ if(!s.checked)return['booked',own?'Bạn đã đặt, chờ check-in':'Đã đặt trước','Từ '+hm(s.start)];
+ return['booked',own?'Bạn đang sử dụng':'Đang có người ngồi','Đến '+hm(s.end)];
+}
+function render(){
+ const c={free:0,hold:0,booked:0};seats.forEach(s=>c[s.st]++);
+ $('#stats').innerHTML=`<div class="stat"><b>${c.free}</b><span>Chỗ trống</span></div><div class="stat"><b>${c.hold}</b><span>Đang thao tác</span></div><div class="stat"><b>${c.booked}</b><span>Đã đặt hoặc đang ngồi</span></div>`;
+ $('#me').innerHTML=role==='sv'?`<b>${ME.name}</b>Mã thẻ ${ME.id}`:'<b>Cán bộ quản lý thư viện</b>Quyền quản trị';
+ $('#room').innerHTML=seats.map((s,i)=>{const[k,t,h]=status(s);const ad=role==='ad';return`<button class="seat ${k}" onclick="pick(${i})" ${s.st!=='free'||ad?'disabled':''} aria-label="${s.id}: ${t}"><b>${s.id}</b><span>${t}</span><small>${ad&&s.by&&s.st!=='hold'?uOf(s.by).name+' · ':''}${h}</small>${s.checked?`<small>Camera: ${P[s.pres]}</small>`:''}</button>`}).join('');
+ const lk=lockMs(),ex=ME.used>=Q;
+ $('#lockmsg').innerHTML=role!=='sv'?'':lk>0?`<div class="note bad">Bạn bị khóa đặt chỗ, còn ${mmss(lk)}.</div>`:ex?'<div class="note bad">Bạn đã hết hạn mức vi phạm tháng này nên không thể đặt chỗ.</div>':ME.fails?`<div class="note">Bạn có ${ME.fails}/5 lần thao tác không thành công. Đủ 5 lần sẽ bị khóa 1 tiếng.</div>`:'';
+ const s=mine();let h=`<p class="muted" style="margin-top:0">Hạn mức vi phạm: ${(ME.used/60).toFixed(1)} / 5 giờ</p><div class="bar"><i style="width:${Math.min(100,ME.used/Q*100)}%"></i></div>`;
+ if(!s)h+='<p>Bạn chưa đặt chỗ. Chọn một ghế màu xanh trên sơ đồ để bắt đầu.</p>';
+ else{
+  const tot=s.end-s.start,el=vt-s.start,half=el>=tot/2;
+  h+=`<dl class="kv"><dt>Chỗ ngồi</dt><dd>${s.id}</dd><dt>Khung giờ</dt><dd>${hm(s.start)} – ${hm(s.end)}</dd><dt>Trạng thái</dt><dd>${s.checked?'Đang sử dụng':'Chờ check-in'}</dd></dl>`;
+  if(!s.checked)h+=`<div class="note">Check-in trước ${hm(s.start+10*MIN)} (còn ${mmss(s.start+10*MIN-vt)}), nếu không chỗ sẽ bị hủy và trừ ${Math.round(tot/MIN)} phút.</div>`;
+  else{h+=`<div class="bar"><i style="width:${Math.max(0,Math.min(100,el/tot*100))}%"></i></div><p style="margin:0">Còn lại <b>${mmss(s.end-vt)}</b></p>`;
+   if(s.absent!=null)h+=`<div class="note bad">Camera không thấy bạn tại chỗ. Chỗ sẽ bị hủy sau ${mmss((s.seated?10:5)*MIN-(vt-s.absent))}.</div>`}
+  h+=`<div class="row"><button class="btn" onclick="extend()" ${s.checked&&half?'':'disabled'}>Gia hạn 30 phút</button><button class="btn o" onclick="cancelMine()">Hủy chỗ</button></div>`;
+  if(!s.checked||!half)h+='<p class="muted" style="font-size:13px;margin-bottom:0">Gia hạn mở khi bạn đã check-in và qua một nửa thời gian đặt.</p>';
+ }
+ if(role==='sv')$('#sess').innerHTML=h;else $('#sess').innerHTML='<p style="margin:0">Chế độ quản trị: bạn xem trạng thái toàn phòng, không đặt chỗ.</p>';
+ $('#cams').innerHTML=seats.map((x,i)=>`<div class="cam"><span><b>${x.id}</b><br><span class="chip">${x.st==='booked'&&x.checked?P[x.pres]:x.st==='booked'?'Chờ check-in':'Chưa có phiên'}</span></span><button onclick="cyc(${i})">Đổi tình huống</button></div>`).join('');
+ if(holdI>=0&&seats[holdI].st==='hold'){const e=$('#hc');if(e)e.textContent=mmss(seats[holdI].holdEnd-Date.now())}
+ if(role==='ad')admin();
+}
+function admin(){
+ let h='';
+ if(tb==='a')h=`<table><tr><th>Ghế</th><th>Trạng thái</th><th>Người dùng</th><th>Khung giờ</th><th>Camera</th><th></th></tr>${seats.map((s,i)=>`<tr><td>${s.id}</td><td>${status(s)[1]}</td><td>${s.by?uOf(s.by).name:'–'}</td><td>${s.st==='booked'?hm(s.start)+' – '+hm(s.end):'–'}</td><td>${s.checked?P[s.pres]:'–'}</td><td>${s.st==='booked'?`<button class="btn o" onclick="rel(${i})">Giải phóng</button>`:''}</td></tr>`).join('')}</table>`;
+ if(tb==='u')h=`<table><tr><th>Sinh viên</th><th>Mã thẻ</th><th>Đã dùng / 5 giờ</th><th>Tình trạng</th><th></th></tr>${U.map(u=>`<tr><td>${u.name}</td><td>${u.id}</td><td>${(u.used/60).toFixed(1)} giờ</td><td>${u.used>=Q?'Hết hạn mức, mất quyền trong tháng':u===ME&&ME.lock>vt?'Khóa đặt chỗ 1 tiếng':'Bình thường'}</td><td><button class="btn o" onclick="unlock('${u.id}')">Đặt lại</button></td></tr>`).join('')}</table>`;
+ if(tb==='l')h=`<table><tr><th>Thời điểm</th><th>Sự kiện</th></tr>${logs.slice(0,40).map(l=>`<tr><td>${hms(l.t)}</td><td>${l.m}</td></tr>`).join('')}</table>`;
+ $('#adm').innerHTML=h;
+}
+render();setInterval(tick,1000);
+</script>
+</body>
+</html>
